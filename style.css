@@ -1,0 +1,158 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle at 50% 100%, #1b2735 0%, #090a0f 100%);
+    overflow: hidden;
+    font-family: sans-serif;
+}
+
+/* ===== SCENE ===== */
+.scene {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 20px;
+    perspective: 1000px;
+}
+
+/* ===== TREE ===== */
+.tree {
+    position: relative;
+    width: 400px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    z-index: 10;
+}
+
+/* ===== STAR ===== */
+.star {
+    position: absolute;
+    top: -40px;
+    font-size: 60px;
+    color: #ffd700;
+    z-index: 1000;
+    text-shadow: 0 0 20px #ffea00, 0 0 40px #ffea00;
+    animation: twinkle 2s infinite alternate;
+}
+
+.glow {
+    position: absolute;
+    top: -20px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.5) 0%, transparent 70%);
+    z-index: 999;
+    filter: blur(10px);
+    animation: pulse 3s infinite;
+}
+
+/* ===== TRUNK ===== */
+.trunk {
+    position: absolute;
+    bottom: 20px;
+    width: 50px;
+    height: 100px;
+    background: linear-gradient(90deg, #3e2723, #5d4037, #3e2723);
+    border-radius: 5px;
+    z-index: 0;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+/* ===== LAYERS ===== */
+.layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%); 
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    background: 
+        repeating-linear-gradient(115deg, transparent 0px, transparent 10px, rgba(255,255,255,0.05) 10px, rgba(255,255,255,0.05) 12px),
+        linear-gradient(to bottom, #4caf50 0%, #1b5e20 100%);
+    filter: drop-shadow(0 10px 5px rgba(0,0,0,0.5));
+    transform-origin: top center;
+    animation: sway 3s ease-in-out infinite alternate;
+}
+
+/* ===== ORNAMENTS ===== */
+.ornament {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+.bauble { width: 14px; height: 14px; }
+.light { width: 8px; height: 8px; background: #fff; box-shadow: 0 0 5px #fff, 0 0 10px #ffeb3b; animation: blink 1s infinite alternate; }
+
+/* ===== GIFTS ===== */
+.gifts-base {
+    position: absolute;
+    bottom: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 20;
+}
+.gift-box { width: 40px; height: 40px; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+.gift-box::before { content: ''; position: absolute; width: 8px; height: 100%; left: 50%; transform: translateX(-50%); background: #ffd700; }
+.gift-box::after { content: ''; position: absolute; height: 8px; width: 100%; top: 50%; transform: translateY(-50%); background: #ffd700; }
+.red { background: #d32f2f; }
+.green { background: #2e7d32; }
+.blue { background: #1565c0; }
+.gold { background: #fbc02d; }
+
+/* ===== SNOWFLAKES ===== */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 9998; /* Thấp hơn chữ bay một chút */
+    box-shadow: 0 0 5px #fff;
+}
+
+/* ===== MỚI: FLOATING MESSAGES (CHỮ BAY) ===== */
+#floating-messages-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999; /* Cao nhất để nhìn rõ */
+}
+
+.floating-message {
+    position: absolute;
+    bottom: -50px; /* Bắt đầu từ dưới màn hình */
+    font-family: 'Dancing Script', cursive; /* Font chữ viết tay đẹp */
+    font-weight: bold;
+    white-space: nowrap; /* Không xuống dòng */
+    will-change: transform, opacity;
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes sway { 0% { transform: translateX(-50%) rotate(-2deg); } 100% { transform: translateX(-50%) rotate(2deg); } }
+@keyframes twinkle { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.1); opacity: 1; text-shadow: 0 0 30px #fff; } }
+@keyframes blink { 0% { opacity: 0.5; } 100% { opacity: 1; } }
+@keyframes pulse { 0% { transform: translateX(-50%) scale(1); opacity: 0.5; } 100% { transform: translateX(-50%) scale(1.2); opacity: 0.8; } }
+
+/* MỚI: Animation bay từ dưới lên và mờ dần */
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) scale(1.2); /* Bay quá đỉnh màn hình */
+        opacity: 0;
+    }
+}
